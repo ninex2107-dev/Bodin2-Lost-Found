@@ -1,9 +1,13 @@
 <!DOCTYPE html>
-<html lang="th<!DOCTYPE html>
 <html lang="th">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426" id="themeColorMeta">
+<meta name="description" content="BODIN 2 Lost & Found ระบบแจ้งและค้นหาสิ่งของสูญหายภายในโรงเรียน">
+<link rel="manifest" id="appManifest" href="manifest-dark.webmanifest">
+<link rel="apple-touch-icon" id="appleTouchIcon" href="app-icon-dark.png">
+<link rel="icon" id="favicon" type="image/png" href="app-icon-dark.png">
 <title>BODIN 2 Lost & Found</title>
 <style>
 
@@ -606,6 +610,93 @@ footer { background: rgba(12,31,56,.84); backdrop-filter: blur(16px); -webkit-ba
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Theme controls and restrained light appearance */
+.nav-actions { display:flex; align-items:center; gap:8px; margin-left:auto; margin-right:12px; }
+.nav-action {
+    min-height:40px; padding:8px 12px; border-radius:13px;
+    color:var(--text-main); background:rgba(255,255,255,.075);
+    border:1px solid var(--glass-border); gap:8px; font-size:.88rem;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.1);
+}
+.nav-action:hover { transform:translateY(-2px); background:rgba(255,255,255,.14); }
+.nav-action i { color:var(--highlight-color); }
+.nav-action-label { white-space:nowrap; }
+body.theme-light {
+    --primary-color:#e8edf5;
+    --primary-light:#dce5f0;
+    --highlight-color:#a66a08;
+    --secondary-color:#b34d82;
+    --text-main:#182b43;
+    --text-muted:#53657a;
+    --glass-bg:rgba(255,255,255,.58);
+    --glass-border:rgba(65,91,122,.16);
+    color:var(--text-main);
+    background-color:#e8edf5;
+    background-image:
+      radial-gradient(ellipse at 12% 12%, rgba(95,145,205,.15), transparent 34%),
+      radial-gradient(ellipse at 88% 22%, rgba(190,125,160,.10), transparent 30%),
+      radial-gradient(ellipse at 50% 90%, rgba(205,165,95,.09), transparent 42%);
+}
+body.theme-light .navbar {
+    background:rgba(231,238,247,.86);
+    border-bottom-color:rgba(55,78,108,.15);
+    box-shadow:0 12px 35px rgba(44,63,88,.09);
+}
+body.theme-light .glass,
+body.theme-light .card,
+body.theme-light .faq-item {
+    background:linear-gradient(145deg, rgba(255,255,255,.84), rgba(238,243,249,.76));
+    border-color:rgba(68,91,120,.15);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 12px 32px rgba(48,67,91,.08);
+}
+body.theme-light .nav-links a { color:#243b56; }
+body.theme-light .nav-links a:hover { color:#8b5a0a; background:rgba(65,95,130,.08); }
+body.theme-light .hero-search { background:rgba(255,255,255,.62); border-color:rgba(68,91,120,.18); }
+body.theme-light .hero-search input { color:#182b43; }
+body.theme-light .hero-search input::placeholder { color:#718198; }
+body.theme-light input[type="text"],
+body.theme-light input[type="date"],
+body.theme-light textarea,
+body.theme-light input[type="file"] {
+    color:#182b43; background:rgba(255,255,255,.76); border-color:rgba(68,91,120,.2);
+}
+body.theme-light input:focus,
+body.theme-light textarea:focus { background:#fff; }
+body.theme-light .filter-btn { color:#53657a; }
+body.theme-light .filter-btn.active { color:#182b43; }
+body.theme-light .filter-glider {
+    background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(221,231,243,.85));
+    border-color:rgba(68,91,120,.18);
+    box-shadow:0 4px 14px rgba(48,67,91,.1);
+}
+body.theme-light .pin-modal {
+    background:linear-gradient(145deg,rgba(245,248,252,.98),rgba(222,232,244,.98));
+    border-color:rgba(68,91,120,.2);
+}
+body.theme-light .pin-modal h3 { color:#182b43; }
+body.theme-light .pin-dot { color:#182b43; background:rgba(205,218,234,.8); }
+body.theme-light .num-btn { color:#182b43; background:linear-gradient(145deg,#fff,#dce6f2); border-color:rgba(68,91,120,.15); }
+body.theme-light footer { background:rgba(213,224,238,.92); }
+body.theme-light .faq-answer strong { color:#263d58; }
+body.theme-light .swal2-popup {
+    color:#182b43 !important;
+    background:linear-gradient(145deg,rgba(250,252,255,.99),rgba(226,235,246,.99)) !important;
+    border-color:rgba(68,91,120,.18) !important;
+}
+body.theme-light .swal2-title { color:#182b43 !important; }
+body.theme-light .swal2-html-container { color:#53657a !important; }
+@media (max-width:768px) {
+    .nav-container { flex-wrap:wrap; }
+    .nav-actions { margin-left:auto; margin-right:8px; }
+    .nav-action { padding:8px 10px; min-height:38px; }
+    .nav-action-label { display:none; }
+    .nav-links { top:100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .nav-action, .nav-links a { transition:none !important; }
+}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -623,6 +714,10 @@ footer { background: rgba(12,31,56,.84); backdrop-filter: blur(16px); -webkit-ba
 <li><a href="#items-section" onclick="setGlobalFilter('found')">ของที่พบ</a></li>
 <li><a href="#post-section">ลงประกาศ</a></li>
 </ul>
+<div class="nav-actions">
+<button type="button" class="nav-action" id="themeToggle" aria-label="เปลี่ยนธีม" title="เปลี่ยนธีม"><i class="fas fa-circle-half-stroke" aria-hidden="true"></i><span class="nav-action-label">ธีม</span></button>
+<button type="button" class="nav-action install-action" id="installAppBtn" aria-label="เพิ่มแอปลงหน้าจอหลัก" title="เพิ่มแอปลงหน้าจอหลัก"><i class="fas fa-mobile-screen-button" aria-hidden="true"></i><span class="nav-action-label">ติดตั้งแอป</span></button>
+</div>
 <button type="button" class="hamburger" id="hamburger" aria-label="เปิดเมนู" aria-controls="navLinks"><i class="fas fa-bars" aria-hidden="true"></i></button>
 </div>
 </nav>
@@ -700,9 +795,8 @@ footer { background: rgba(12,31,56,.84); backdrop-filter: blur(16px); -webkit-ba
 <img src="images.jpeg" alt="BODIN 2" class="footer-logo">
 <h3>BODIN 2 <span class="highlight">Lost & Found</span></h3>
 <p>เว็บไซต์ระบบกลางสำหรับแจ้งและค้นหาสิ่งของสูญหายภายในโรงเรียน</p>
-<div style="margin: 15px 0;"><img src="https://api.visitorbadge.io/api/visitors?path=bodin2-lost-found-web&label=VISITORS&countColor=%23F59E0B&labelStyle=upper" alt="Visitor Counter"></div>
 <p class="copyright">© 2026 Bodindecha (Sing Singhaseni) 2.</p>
-<p style="font-size: 0.8rem; color: rgba(255,255,255,0.4); margin-top: 15px; letter-spacing: 0.5px; text-transform: capitalize;">Credit: Nine | Team: -</p>
+<p style="font-size: 0.8rem; color: rgba(255,255,255,0.4); margin-top: 15px; letter-spacing: 0.5px; text-transform: capitalize;">Credit: Nine | Team: -Eric</p>
 </div></footer>
 <div id="pinModal" class="pin-modal-overlay"><div class="pin-modal fade-in-up">
 <h3>ใส่รหัสผ่าน</h3>
@@ -1088,7 +1182,7 @@ window.processPost = async function() {
         document.querySelector('input[name="itemType"][value="lost"]').checked = true;
 
         await Swal.fire({ icon: 'success', title: 'ลงประกาศสำเร็จ!', text: 'ประกาศของคุณถูกเพิ่มในรายการแล้ว', confirmButtonText: 'ดูประกาศ' });
-        window.location.hash = '#items-section';
+        scrollToSection(document.getElementById('items-section'));
     } catch (error) {
         console.error('Firestore create error:', error);
         await Swal.fire({
@@ -1141,7 +1235,133 @@ function initClickSound() {
     }, true);
 }
 
+
+const THEME_STORAGE_KEY = 'bodin2-theme';
+let deferredInstallPrompt = null;
+const themeMedia = window.matchMedia('(prefers-color-scheme: dark)');
+
+function getEffectiveTheme() {
+    const saved = localStorage.getItem(THEME_STORAGE_KEY) || 'system';
+    if (saved === 'light' || saved === 'dark') return saved;
+    return themeMedia.matches ? 'dark' : 'light';
+}
+
+function applyTheme() {
+    const theme = getEffectiveTheme();
+    document.body.classList.toggle('theme-light', theme === 'light');
+    document.body.classList.toggle('theme-dark', theme === 'dark');
+
+    const icon = document.querySelector('#themeToggle i');
+    if (icon) icon.className = theme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+
+    const themeMeta = document.getElementById('themeColorMeta');
+    if (themeMeta) themeMeta.content = theme === 'dark' ? '#071426' : '#e8edf5';
+
+    // iOS reads apple-touch-icon when the user adds the site to the Home Screen.
+    const iconFile = theme === 'dark' ? 'app-icon-dark.png' : 'app-icon-light.png';
+    ['appleTouchIcon', 'favicon'].forEach(id => {
+        const link = document.getElementById(id);
+        if (link) link.href = iconFile;
+    });
+    const manifest = document.getElementById('appManifest');
+    if (manifest) manifest.href = theme === 'dark' ? 'manifest-dark.webmanifest' : 'manifest-light.webmanifest';
+
+    const button = document.getElementById('themeToggle');
+    if (button) {
+        const saved = localStorage.getItem(THEME_STORAGE_KEY) || 'system';
+        button.title = saved === 'system' ? `ธีมตามอุปกรณ์ (${theme === 'dark' ? 'มืด' : 'สว่าง'})` : `ธีม${theme === 'dark' ? 'มืด' : 'สว่าง'} · กดเพื่อเปลี่ยน`;
+        button.setAttribute('aria-label', button.title);
+    }
+}
+
+function cycleTheme() {
+    const current = localStorage.getItem(THEME_STORAGE_KEY) || 'system';
+    const next = current === 'system' ? 'dark' : current === 'dark' ? 'light' : 'system';
+    localStorage.setItem(THEME_STORAGE_KEY, next);
+    applyTheme();
+    const labels = { system: 'ตามอุปกรณ์', dark: 'มืด', light: 'สว่าง' };
+    showToast('success', `เปลี่ยนธีมเป็น${labels[next]}`);
+}
+
+function scrollToSection(target) {
+    if (!target) return;
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (window.location.hash) history.replaceState(null, '', window.location.pathname + window.location.search);
+}
+
+function setupPWA() {
+    const installButton = document.getElementById('installAppBtn');
+    if (!installButton) return;
+
+    window.addEventListener('beforeinstallprompt', event => {
+        event.preventDefault();
+        deferredInstallPrompt = event;
+        installButton.classList.add('install-ready');
+    });
+
+    window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        showToast('success', 'ติดตั้งแอปเรียบร้อยแล้ว');
+    });
+
+    installButton.addEventListener('click', async () => {
+        if (deferredInstallPrompt) {
+            deferredInstallPrompt.prompt();
+            await deferredInstallPrompt.userChoice;
+            deferredInstallPrompt = null;
+            return;
+        }
+
+        const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        if (isStandalone) {
+            showToast('success', 'กำลังใช้งานผ่านหน้าจอหลักอยู่แล้ว');
+            return;
+        }
+
+        if (isIOS) {
+            await Swal.fire({
+                title: 'เพิ่มลงหน้าจอโฮม',
+                html: '<div style="text-align:left;line-height:1.9">1. เปิดเว็บไซต์นี้ผ่าน <b>Safari</b><br>2. กดปุ่ม <b>แชร์</b> (รูปสี่เหลี่ยมมีลูกศร)<br>3. เลือก <b>เพิ่มไปยังหน้าจอโฮม</b><br>4. กด <b>เพิ่ม</b> เพื่อยืนยัน<br><br><small>ไอคอนจะใช้ภาพตามธีมที่เลือกอยู่ในขณะเพิ่มแอป</small></div>',
+                icon: 'info',
+                confirmButtonText: 'เข้าใจแล้ว'
+            });
+        } else {
+            await Swal.fire({
+                title: 'ติดตั้งเว็บไซต์เป็นแอป',
+                text: 'เปิดเมนูของเบราว์เซอร์ แล้วเลือก “ติดตั้งแอป” หรือ “เพิ่มไปยังหน้าจอหลัก”',
+                icon: 'info',
+                confirmButtonText: 'เข้าใจแล้ว'
+            });
+        }
+    });
+
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('./sw.js').catch(error => {
+                console.warn('Service worker registration failed:', error);
+            });
+        });
+    }
+}
+
+// Remove any old URL fragment on entry and use smooth in-page navigation without adding # to the address.
+if (window.location.hash) {
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+}
+document.addEventListener('click', event => {
+    const anchor = event.target.closest('a[href^="#"]');
+    if (!anchor) return;
+    const id = anchor.getAttribute('href').slice(1);
+    const target = id ? document.getElementById(id) : document.getElementById('home');
+    if (!target) return;
+    event.preventDefault();
+    scrollToSection(target);
+});
+
 document.addEventListener('DOMContentLoaded', () => {
+    applyTheme();
+    setupPWA();
     initRealtimeData();
 
     const dateInput = document.getElementById('itemDate');
@@ -1166,6 +1386,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     updateFilterGlider();
+    document.getElementById('themeToggle')?.addEventListener('click', cycleTheme);
+    themeMedia.addEventListener?.('change', () => {
+        if ((localStorage.getItem(THEME_STORAGE_KEY) || 'system') === 'system') applyTheme();
+    });
 
     document.querySelectorAll('.faq-item').forEach(item => {
         item.addEventListener('toggle', () => {
@@ -1175,1101 +1399,6 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     });
-    initClickSound();
-});
-
-window.addEventListener('resize', updateFilterGlider);
-</script>
-</body>
-</html>
-">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BODIN 2 Lost & Found</title>
-<style>
-
-:root {
-    --primary-color: #0B192C;      
-    --primary-light: #1A365D;      
-    --highlight-color: #F59E0B;    
-    --secondary-color: #EC4899;    
-    --text-main: #F8FAFC;          
-    --text-muted: #CBD5E1;         
-    --glass-bg: rgba(255, 255, 255, 0.05);
-    --glass-border: rgba(255, 255, 255, 0.1);
-    --transition: all 0.3s ease;
-}
-
-* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Prompt', sans-serif; }
-html { scroll-behavior: smooth; }
-
-body {
-    background-color: var(--primary-color);
-    background-image: 
-        radial-gradient(circle at 15% 50%, rgba(245, 158, 11, 0.08), transparent 25%),
-        radial-gradient(circle at 85% 30%, rgba(236, 72, 153, 0.08), transparent 25%);
-    color: var(--text-main); overflow-x: hidden;
-}
-
-.glass {
-    background: var(--glass-bg);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid var(--glass-border);
-}
-
-h1, h2, h3 { font-weight: 700; line-height: 1.2; }
-.highlight { color: var(--highlight-color); }
-.w-100 { width: 100%; }
-
-button, .btn-primary, .btn-secondary {
-    cursor: pointer; border: none; outline: none; border-radius: 8px;
-    font-size: 1rem; font-weight: 500; transition: var(--transition);
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; padding: 10px 24px;
-}
-.btn-primary { background: linear-gradient(135deg, #F59E0B, #D97706); color: #fff; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3); }
-.btn-primary:hover { transform: translateY(-2px); }
-.btn-secondary { background: linear-gradient(135deg, #EC4899, #BE185D); color: #fff; box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3); }
-.btn-secondary:hover { transform: translateY(-2px); }
-.btn-large { padding: 14px 24px; font-size: 1.1rem; }
-
-
-.navbar { position: fixed; top: 0; width: 100%; z-index: 1000; padding: 15px 0; border-bottom: 1px solid var(--glass-border); }
-.nav-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
-.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text-main); font-size: 1.1rem; font-weight: 700; }
-.nav-logo-img { height: 30px; width: 30px; border-radius: 50%; object-fit: cover; border: 2px solid var(--highlight-color); }
-
-.nav-links { display: flex; list-style: none; gap: 20px; align-items: center; }
-.nav-links a { color: var(--text-main); text-decoration: none; font-weight: 400; font-size: 0.95rem; transition: var(--transition); }
-.nav-links a:hover { color: var(--highlight-color); }
-.hamburger { display: none; font-size: 1.5rem; cursor: pointer; color: var(--text-main); }
-
-
-.hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; max-width: 1200px; margin: 0 auto; padding: 100px 20px 50px; gap: 40px; }
-.hero-content h1 { font-size: 3rem; margin-bottom: 20px; }
-.hero-content p { font-size: 1rem; color: var(--text-muted); margin-bottom: 25px; max-width: 500px; }
-.hero-search { display: flex; align-items: center; padding: 10px 18px; border-radius: 50px; margin-bottom: 25px; background: rgba(255,255,255,0.1); }
-.hero-search input { background: transparent; border: none; outline: none; color: var(--text-main); font-size: 1rem; width: 100%; padding-left: 10px; }
-.hero-search input::placeholder { color: rgba(255,255,255,0.5); }
-.search-icon { color: var(--highlight-color); font-size: 1.1rem; }
-.hero-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
-.hero-image { position: relative; display: flex; justify-content: center; }
-.hero-image img { width: 100%; max-width: 300px; border-radius: 20px; z-index: 2; box-shadow: 0 20px 40px rgba(0,0,0,0.4); border: 3px solid rgba(255,255,255,0.1); }
-.glow-bg { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 250px; height: 250px; background: var(--highlight-color); filter: blur(90px); opacity: 0.2; z-index: 1; }
-
-
-.items-section { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
-.section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 30px; flex-wrap: wrap; gap: 15px; }
-.section-header h2 { font-size: 2rem; }
-.filters { display: flex; gap: 8px; background: rgba(255,255,255,0.05); padding: 6px; border-radius: 12px; }
-.filter-btn { background: transparent; border: none; color: var(--text-muted); padding: 8px 16px; border-radius: 8px; font-size: 0.95rem; cursor: pointer; transition: 0.3s; }
-.filter-btn:hover { color: var(--text-main); }
-.filter-btn.active { background: var(--primary-light); color: var(--text-main); font-weight: 500; }
-
-.cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
-.card { border-radius: 14px; overflow: hidden; transition: var(--transition); position: relative; display: flex; flex-direction: column; justify-content: space-between; }
-.card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.3); border-color: rgba(245, 158, 11, 0.3); }
-.card-img-wrapper { position: relative; width: 100%; height: 180px; background: #112240; }
-.card-img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
-.card-badge { position: absolute; top: 12px; right: 12px; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; color: #fff; }
-.badge-lost { background: linear-gradient(135deg, #EF4444, #B91C1C); }
-.badge-found { background: linear-gradient(135deg, #10B981, #047857); }
-.card-content { padding: 18px; display: flex; flex-direction: column; flex-grow: 1; }
-.card-title { font-size: 1.2rem; margin-bottom: 8px; color: var(--highlight-color); }
-.card-desc { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 12px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.card-meta { display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; margin-bottom: 12px; }
-.card-meta i { width: 18px; color: var(--secondary-color); }
-.card-contact { padding-top: 12px; border-top: 1px solid var(--glass-border); font-size: 0.9rem; font-weight: 500; margin-top: auto; }
-.card-contact i { color: var(--highlight-color); margin-right: 6px; }
-
-
-.delete-btn {
-    background: rgba(239, 68, 68, 0.1);
-    color: #EF4444;
-    border: 1px solid rgba(239, 68, 68, 0.3);
-    padding: 8px 12px;
-    border-radius: 6px;
-    font-size: 0.85rem;
-    cursor: pointer;
-    transition: 0.3s;
-    margin-top: 12px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    width: 100%;
-}
-.delete-btn:hover {
-    background: #EF4444;
-    color: #fff;
-}
-
-
-.post-section { max-width: 700px; margin: 40px auto 80px; padding: 0 20px; }
-.form-container { padding: 30px; border-radius: 16px; }
-.form-container h2 { text-align: center; margin-bottom: 25px; font-size: 1.8rem; }
-.form-group { margin-bottom: 18px; }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-label { display: block; margin-bottom: 6px; color: var(--text-muted); font-size: 0.9rem; }
-
-input[type="text"], input[type="date"], textarea {
-    width: 100% !important; 
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-    -webkit-appearance: none; 
-    appearance: none;
-    padding: 10px 14px; 
-    border-radius: 8px;
-    border: 1px solid var(--glass-border); 
-    background: rgba(0,0,0,0.2); 
-    color: var(--text-main); 
-    font-size: 0.95rem;
-    height: 45px; 
-    min-height: 45px;
-    display: block;
-}
-textarea { height: auto; min-height: 100px; }
-input:focus, textarea:focus { outline: none; border-color: var(--highlight-color); background: rgba(0,0,0,0.4); }
-input[type="file"] { width: 100%; padding: 8px; background: rgba(255,255,255,0.05); border-radius: 8px; color: var(--text-muted); font-size: 0.9rem; height: auto; min-height: unset; }
-
-.radio-group { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.radio-card { cursor: pointer; }
-.radio-card input { display: none; }
-.radio-content { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px; border-radius: 8px; border: 2px solid var(--glass-border); background: rgba(255,255,255,0.05); color: var(--text-muted); font-weight: 500; font-size: 0.95rem; transition: 0.3s;}
-.radio-card input:checked + .radio-content { border-color: var(--highlight-color); background: rgba(245, 158, 11, 0.1); color: var(--highlight-color); }
-
-
-footer { background: var(--primary-light); border-top: 1px solid var(--glass-border); padding: 35px 20px; text-align: center; }
-.footer-logo { width: 45px; height: 45px; border-radius: 50%; margin-bottom: 12px; border: 2px solid var(--text-muted); object-fit: cover; }
-.footer-content h3 { margin-bottom: 8px; font-size: 1.1rem; }
-.footer-content p { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 4px; }
-
-
-
-.pin-modal-overlay {
-    position: fixed;
-    top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(0, 0, 0, 0.6); 
-    display: none;
-    justify-content: center;
-    align-items: center;
-    z-index: 3000;
-}
-.pin-modal-overlay.active {
-    display: flex;
-}
-.pin-modal {
-    width: 310px;
-    background: #172640; 
-    border-radius: 16px;
-    padding: 30px 25px;
-    text-align: center;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-    border: none;
-}
-.pin-modal h3 {
-    margin-bottom: 25px;
-    font-size: 1.2rem;
-    color: #ffffff;
-    font-weight: 700;
-}
-.pin-dots {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    margin-bottom: 30px;
-}
-.pin-dot {
-    width: 48px;
-    height: 52px;
-    border: none;
-    border-radius: 10px;
-    background: #0E1829; 
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 2.2rem;
-    color: #fff;
-    box-shadow: inset 0 2px 5px rgba(0,0,0,0.4); 
-}
-
-.pin-dot.active {
-    border: none;
-    box-shadow: inset 0 2px 5px rgba(0,0,0,0.4);
-}
-
-.numpad {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin-bottom: 30px;
-}
-.num-btn {
-    background: #273956; 
-    border: none;
-    color: #ffffff;
-    font-size: 1.4rem;
-    font-weight: 700;
-    padding: 16px 0;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: background-color 0.1s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.num-btn:active {
-    background: #364A6A; 
-}
-.num-del {
-    font-size: 1.1rem;
-}
-
-.pin-actions {
-    display: flex;
-    gap: 15px;
-}
-.btn-pin-cancel, .btn-pin-confirm {
-    flex: 1;
-    padding: 14px 0;
-    font-size: 1rem;
-    font-weight: 700;
-    border-radius: 10px;
-    border: none;
-    cursor: pointer;
-    color: #ffffff;
-    transition: opacity 0.2s;
-}
-.btn-pin-cancel {
-    background: #D92973; 
-}
-.btn-pin-confirm {
-    background: #E88B00; 
-}
-.btn-pin-cancel:active, .btn-pin-confirm:active {
-    opacity: 0.7;
-}
-
-.fade-in-up { animation: fadeInUp 0.3s ease-out forwards; }
-.bounce { animation: float 4s ease-in-out infinite; }
-@keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
-
-
-@media (max-width: 768px) {
-    .nav-links {
-        position: absolute; top: 100%; left: 0; width: 100%;
-        background: var(--primary-color); flex-direction: column; padding: 20px 0;
-        border-bottom: 1px solid var(--glass-border); display: none;
-    }
-    .nav-links.active { display: flex; }
-    .hamburger { display: block; }
-    
-    .hero { grid-template-columns: 1fr; text-align: center; padding-top: 120px; }
-    .hero-content p { margin: 0 auto 25px; }
-    .hero-search { max-width: 100%; margin: 0 auto 25px; }
-    .hero-buttons { justify-content: center; }
-    .hero-image { order: -1; }
-    .form-row { grid-template-columns: 1fr; } 
-}
-
-
-
-:root {
-    --glass-bg: rgba(255,255,255,.075);
-    --glass-border: rgba(255,255,255,.14);
-    --glass-highlight: rgba(255,255,255,.22);
-    --transition: 260ms cubic-bezier(.2,.8,.2,1);
-}
-
-body {
-    background-color: #071426;
-    background-image:
-        radial-gradient(ellipse at 12% 12%, rgba(54,125,210,.18), transparent 34%),
-        radial-gradient(ellipse at 88% 22%, rgba(236,72,153,.12), transparent 30%),
-        radial-gradient(ellipse at 50% 90%, rgba(245,158,11,.08), transparent 42%);
-    background-attachment: fixed;
-}
-
-.glass {
-    background: linear-gradient(145deg, rgba(255,255,255,.095), rgba(255,255,255,.035));
-    border: 1px solid rgba(255,255,255,.14);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 16px 45px rgba(0,0,0,.16);
-    backdrop-filter: blur(22px) saturate(150%);
-    -webkit-backdrop-filter: blur(22px) saturate(150%);
-}
-
-.navbar {
-    background: rgba(7,20,38,.74);
-    border-bottom-color: rgba(255,255,255,.12);
-    box-shadow: 0 12px 35px rgba(0,0,0,.18);
-    backdrop-filter: blur(24px) saturate(160%);
-    -webkit-backdrop-filter: blur(24px) saturate(160%);
-}
-
-button, a, input, textarea, .radio-content, .card, .nav-links a, .hamburger {
-    -webkit-tap-highlight-color: transparent;
-}
-
-button, .btn-primary, .btn-secondary, .filter-btn, .num-btn,
-.btn-pin-cancel, .btn-pin-confirm, .delete-btn {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    transition: transform var(--transition), box-shadow var(--transition),
-                border-color var(--transition), background var(--transition), color var(--transition);
-}
-
-button::after, .btn-primary::after, .btn-secondary::after,
-.num-btn::after, .delete-btn::after {
-    content: "";
-    position: absolute;
-    inset: -40% auto -40% -65%;
-    width: 42%;
-    transform: skewX(-22deg);
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,.2), transparent);
-    transition: left 520ms ease;
-    pointer-events: none;
-    z-index: -1;
-}
-
-button:hover::after, .btn-primary:hover::after, .btn-secondary:hover::after,
-.num-btn:hover::after, .delete-btn:hover::after { left: 130%; }
-
-button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
-    outline: 2px solid rgba(245,158,11,.9);
-    outline-offset: 3px;
-}
-
-.btn-primary, .btn-secondary {
-    border-radius: 14px;
-    min-height: 46px;
-    box-shadow: 0 9px 24px rgba(0,0,0,.19), inset 0 1px 0 rgba(255,255,255,.2);
-}
-
-.btn-primary:hover, .btn-secondary:hover, .delete-btn:hover, .num-btn:hover,
-.btn-pin-cancel:hover, .btn-pin-confirm:hover { transform: translateY(-2px) scale(1.015); }
-
-.btn-primary:active, .btn-secondary:active, button:active { transform: scale(.97); }
-
-.nav-links a {
-    display: inline-flex;
-    padding: 9px 12px;
-    border-radius: 12px;
-}
-.nav-links a:hover {
-    color: #fff;
-    background: rgba(255,255,255,.09);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.12);
-    transform: translateY(-1px);
-}
-
-.hero-content h1 { letter-spacing: -.8px; }
-.hero-search {
-    border: 1px solid rgba(255,255,255,.13);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 12px 30px rgba(0,0,0,.12);
-    transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
-}
-.hero-search:focus-within {
-    border-color: rgba(245,158,11,.58);
-    box-shadow: 0 0 0 4px rgba(245,158,11,.09), 0 15px 35px rgba(0,0,0,.2);
-    transform: translateY(-2px);
-}
-
-.filters {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    display: inline-flex;
-    flex-wrap: nowrap;
-    align-items: center;
-    gap: 3px;
-    padding: 5px;
-    border: 1px solid rgba(255,255,255,.1);
-    border-radius: 15px;
-    background: rgba(255,255,255,.055);
-    backdrop-filter: blur(18px) saturate(160%);
-    -webkit-backdrop-filter: blur(18px) saturate(160%);
-}
-.filter-glider {
-    position: absolute;
-    z-index: 0;
-    top: 5px;
-    left: 5px;
-    width: 0;
-    height: calc(100% - 10px);
-    border: 1px solid rgba(255,255,255,.22);
-    border-radius: 11px;
-    background: linear-gradient(145deg, rgba(255,255,255,.23), rgba(255,255,255,.08));
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 5px 16px rgba(0,0,0,.16);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    transform: translateX(0);
-    transition: transform 430ms cubic-bezier(.2,.85,.25,1), width 430ms cubic-bezier(.2,.85,.25,1);
-    pointer-events: none;
-}
-.filter-btn {
-    z-index: 1;
-    flex: 0 0 auto;
-    padding: 9px 16px;
-    background: transparent;
-    border-radius: 11px;
-    color: rgba(226,232,240,.74);
-}
-.filter-btn.active { background: transparent; color: #fff; text-shadow: 0 1px 8px rgba(255,255,255,.2); }
-.filter-btn:hover { color: #fff; }
-
-.card {
-    border: 1px solid rgba(255,255,255,.11);
-    background: linear-gradient(150deg, rgba(255,255,255,.085), rgba(255,255,255,.025));
-    box-shadow: 0 12px 32px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.06);
-}
-.card:hover {
-    transform: translateY(-7px) scale(1.012);
-    border-color: rgba(245,158,11,.38);
-    box-shadow: 0 22px 42px rgba(0,0,0,.28), 0 0 0 1px rgba(245,158,11,.07);
-}
-.card-img-wrapper { overflow: hidden; }
-.card-img-wrapper img { transition: transform 500ms cubic-bezier(.2,.8,.2,1), filter 500ms ease; }
-.card:hover .card-img-wrapper img { transform: scale(1.045); filter: saturate(1.08); }
-.card-content { gap: 2px; }
-
-.form-container {
-    border-radius: 22px;
-    border-color: rgba(255,255,255,.16);
-    box-shadow: 0 22px 65px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.09);
-}
-input[type="text"], input[type="date"], textarea, input[type="file"] {
-    border-radius: 12px;
-    border-color: rgba(255,255,255,.13);
-    background: rgba(3,11,23,.38);
-    transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
-}
-input[type="text"]:focus, input[type="date"]:focus, textarea:focus {
-    border-color: rgba(245,158,11,.68);
-    box-shadow: 0 0 0 4px rgba(245,158,11,.09);
-}
-.radio-content {
-    border-radius: 13px;
-    background: rgba(255,255,255,.045);
-}
-.radio-card:hover .radio-content { transform: translateY(-2px); border-color: rgba(255,255,255,.3); }
-.radio-card input:checked + .radio-content {
-    background: linear-gradient(145deg, rgba(245,158,11,.17), rgba(245,158,11,.07));
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 7px 20px rgba(245,158,11,.08);
-}
-
-.pin-modal-overlay {
-    padding: 16px;
-    background: rgba(2,8,18,.68);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-}
-.pin-modal {
-    width: min(330px, calc(100vw - 32px));
-    max-height: min(90svh, 560px);
-    overflow-y: auto;
-    padding: 20px 22px 18px;
-    border: 1px solid rgba(255,255,255,.17);
-    border-radius: 22px;
-    background: linear-gradient(145deg, rgba(29,49,78,.96), rgba(13,27,48,.97));
-    box-shadow: 0 28px 80px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12);
-    backdrop-filter: blur(26px);
-    -webkit-backdrop-filter: blur(26px);
-}
-.pin-modal h3 { margin-bottom: 14px; }
-.pin-dots { gap: 10px; margin-bottom: 17px; }
-.pin-dot {
-    width: 46px;
-    height: 45px;
-    border: 1px solid rgba(255,255,255,.08);
-    border-radius: 12px;
-    background: rgba(3,12,26,.72);
-    font-size: 1.8rem;
-}
-.numpad { gap: 8px; margin-bottom: 17px; }
-.num-btn {
-    min-height: 45px;
-    padding: 9px 0;
-    border: 1px solid rgba(255,255,255,.08);
-    border-radius: 12px;
-    background: linear-gradient(145deg, rgba(255,255,255,.13), rgba(255,255,255,.055));
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 5px 12px rgba(0,0,0,.12);
-}
-.num-btn:active { background: rgba(255,255,255,.23); }
-.pin-actions { gap: 10px; }
-.btn-pin-cancel, .btn-pin-confirm { padding: 11px 0; border-radius: 12px; }
-
-footer { background: rgba(12,31,56,.84); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
-
-.swal2-popup {
-    color: #f8fafc !important;
-    border: 1px solid rgba(255,255,255,.15) !important;
-    border-radius: 22px !important;
-    background: linear-gradient(145deg, rgba(24,43,69,.98), rgba(9,24,44,.98)) !important;
-    box-shadow: 0 25px 75px rgba(0,0,0,.42) !important;
-    backdrop-filter: blur(22px) !important;
-}
-.swal2-title { color: #fff !important; }
-.swal2-html-container { color: #cbd5e1 !important; }
-.swal2-confirm, .swal2-cancel {
-    border-radius: 12px !important;
-    box-shadow: none !important;
-    transition: transform 220ms ease, filter 220ms ease !important;
-}
-.swal2-confirm:hover, .swal2-cancel:hover { transform: translateY(-2px); filter: brightness(1.08); }
-
-@media (max-width: 768px) {
-    .filters { max-width: 100%; }
-    .filter-btn { padding: 8px 12px; font-size: .88rem; }
-    .form-container { padding: 22px 18px; }
-    .pin-modal { padding: 18px 20px 16px; }
-}
-@media (max-width: 380px) {
-    .filter-btn { padding: 8px 9px; font-size: .82rem; }
-    .pin-modal { width: min(310px, calc(100vw - 24px)); }
-}
-@media (hover: none) {
-    .card:hover { transform: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-}
-</style>
-<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-</head>
-<body>
-<nav class="navbar glass">
-<div class="nav-container">
-<a href="#" class="logo"><img src="images.jpeg" alt="Bodin 2 Logo" class="nav-logo-img"><span>BODIN 2 <span class="highlight">Lost & Found</span></span></a>
-<ul class="nav-links" id="navLinks">
-<li><a href="#home">หน้าแรก</a></li>
-<li><a href="#items-section" onclick="setGlobalFilter('lost')">ของหาย</a></li>
-<li><a href="#items-section" onclick="setGlobalFilter('found')">ของที่พบ</a></li>
-<li><a href="#post-section">ลงประกาศ</a></li>
-</ul>
-<button type="button" class="hamburger" id="hamburger" aria-label="เปิดเมนู" aria-controls="navLinks"><i class="fas fa-bars" aria-hidden="true"></i></button>
-</div>
-</nav>
-<header id="home" class="hero">
-<div class="hero-content fade-in-up">
-<h1>ของหาย <br><span class="highlight">ตามหาได้ที่นี่</span></h1>
-<p>ระบบแจ้งและค้นหาสิ่งของสูญหายภายในโรงเรียนบดินทรเดชา (สิงห์ สิงหเสนี) ๒ รวดเร็ว ทันใจ และใช้งานง่าย</p>
-<div class="hero-search glass"><i class="fas fa-search search-icon"></i><input type="text" id="searchInput" placeholder="ค้นหาชื่อสิ่งของ, สถานที่ หรือรายละเอียด..."></div>
-<div class="hero-buttons">
-<a href="#post-section" class="btn-primary" onclick="setFormType('lost')"><i class="fas fa-bullhorn"></i> แจ้งของหาย</a>
-<a href="#post-section" class="btn-secondary" onclick="setFormType('found')"><i class="fas fa-box-open"></i> แจ้งของที่พบ</a>
-</div>
-</div>
-<div class="hero-image bounce"><img src="images.jpeg" alt="BODIN 2 School Logo"><div class="glow-bg"></div></div>
-</header>
-<section id="items-section" class="items-section">
-<div class="section-header">
-<h2>รายการ <span class="highlight">ประกาศ</span></h2>
-<div class="filters" id="filtersBar">
-<span class="filter-glider" id="filterGlider" aria-hidden="true"></span>
-<button class="filter-btn active" data-filter="all">ทั้งหมด</button>
-<button class="filter-btn" data-filter="lost">ของหาย</button>
-<button class="filter-btn" data-filter="found">ของที่พบ</button>
-</div>
-</div>
-<div class="cards-grid" id="cardsContainer"></div>
-</section>
-<section id="post-section" class="post-section">
-<div class="form-container glass fade-in-up">
-<h2><i class="fas fa-edit"></i> ลงประกาศ<span class="highlight">สิ่งของ</span></h2>
-<div id="postFormDiv">
-<div class="form-group"><label>ประเภทการประกาศ *</label><div class="radio-group">
-<label class="radio-card"><input type="radio" name="itemType" value="lost" checked><span class="radio-content"><i class="fas fa-bullhorn"></i> ของหาย</span></label>
-<label class="radio-card"><input type="radio" name="itemType" value="found"><span class="radio-content"><i class="fas fa-box-open"></i> ของที่พบ</span></label>
-</div></div>
-<div class="form-group"><label for="itemName">ชื่อสิ่งของ *</label><input type="text" id="itemName" placeholder="เช่น กระเป๋าสตางค์, บัตรนักเรียน, กุญแจ"></div>
-<div class="form-group"><label for="itemImage">รูปภาพสิ่งของ (ถ้ามี)</label><input type="file" id="itemImage" accept="image/*"></div>
-<div class="form-row">
-<div class="form-group"><label for="itemLocation">สถานที่ *</label><input type="text" id="itemLocation" placeholder="เช่น โรงอาหาร, อาคาร 3"></div>
-<div class="form-group"><label for="itemDate">วันที่ (หาย/พบ) *</label><input type="date" id="itemDate"></div>
-</div>
-<div class="form-group"><label for="itemDetails">รายละเอียดเพิ่มเติม</label><textarea id="itemDetails" rows="3" placeholder="ระบุลักษณะเด่น, สี, ยี่ห้อ ฯลฯ"></textarea></div>
-<div class="form-group"><label for="itemContact">ช่องทางติดต่อ *</label><input type="text" id="itemContact" placeholder="เบอร์โทรศัพท์, IG, Facebook หรือห้องเรียน"></div>
-<button type="button" id="submitBtn" class="btn-primary w-100 btn-large" onclick="processPost()"><i class="fas fa-paper-plane"></i> ลงประกาศทันที</button>
-</div>
-</div>
-</section>
-<footer><div class="footer-content">
-<img src="images.jpeg" alt="BODIN 2" class="footer-logo">
-<h3>BODIN 2 <span class="highlight">Lost & Found</span></h3>
-<p>เว็บไซต์ระบบกลางสำหรับแจ้งและค้นหาสิ่งของสูญหายภายในโรงเรียน</p>
-<div style="margin: 15px 0;"><img src="https://api.visitorbadge.io/api/visitors?path=bodin2-lost-found-web&label=VISITORS&countColor=%23F59E0B&labelStyle=upper" alt="Visitor Counter"></div>
-<p class="copyright">© 2026 Bodindecha (Sing Singhaseni) 2.</p>
-<p style="font-size: 0.8rem; color: rgba(255,255,255,0.4); margin-top: 15px; letter-spacing: 0.5px; text-transform: capitalize;">Credit: Nine | Team: -</p>
-</div></footer>
-<div id="pinModal" class="pin-modal-overlay"><div class="pin-modal fade-in-up">
-<h3>ใส่รหัสผ่าน</h3>
-<div class="pin-dots"><div class="pin-dot" id="dot1"></div><div class="pin-dot" id="dot2"></div><div class="pin-dot" id="dot3"></div><div class="pin-dot" id="dot4"></div></div>
-<div class="numpad">
-<button type="button" class="num-btn" onclick="pressNum('1')">1</button><button type="button" class="num-btn" onclick="pressNum('2')">2</button><button type="button" class="num-btn" onclick="pressNum('3')">3</button>
-<button type="button" class="num-btn" onclick="pressNum('4')">4</button><button type="button" class="num-btn" onclick="pressNum('5')">5</button><button type="button" class="num-btn" onclick="pressNum('6')">6</button>
-<button type="button" class="num-btn" onclick="pressNum('7')">7</button><button type="button" class="num-btn" onclick="pressNum('8')">8</button><button type="button" class="num-btn" onclick="pressNum('9')">9</button>
-<div class="empty"></div><button type="button" class="num-btn" onclick="pressNum('0')">0</button><button type="button" class="num-btn num-del" onclick="pressDel()"><i class="fas fa-backspace"></i></button>
-</div>
-<div class="pin-actions"><button type="button" class="btn-pin-cancel" onclick="closePinModal(false)">ยกเลิก</button><button type="button" class="btn-pin-confirm" onclick="confirmPinModal()">ยืนยัน</button></div>
-</div></div>
-<script>
-const firebaseConfig = {
-    apiKey: "AIzaSyDnR8htQoEVm9qcEpz1dxJKoZxQwxNoUcw",
-    authDomain: "bodin2-lost-found.firebaseapp.com",
-    projectId: "bodin2-lost-found",
-    storageBucket: "bodin2-lost-found.firebasestorage.app",
-    messagingSenderId: "366439923477",
-    appId: "1:366439923477:web:28d23fabda49e02caa731c",
-    measurementId: "G-W0VKJ5KXBP"
-};
-
-firebase.initializeApp(firebaseConfig);
-const db = firebase.firestore();
-
-let itemsData = [];
-let currentFilter = 'all';
-let currentPin = '';
-let pinResolveCallback = null;
-let audioContext = null;
-
-function showToast(icon, title, text = '') {
-    return Swal.fire({
-        toast: true,
-        position: 'top-end',
-        icon,
-        title,
-        text,
-        showConfirmButton: false,
-        timer: 2600,
-        timerProgressBar: true,
-        background: '#10233d',
-        color: '#f8fafc'
-    });
-}
-
-function showPinModal() {
-    return new Promise((resolve) => {
-        const modalEl = document.getElementById('pinModal');
-        if (!modalEl) {
-            Swal.fire({ icon: 'error', title: 'เปิดหน้าต่างรหัสไม่ได้', text: 'กรุณารีเฟรชหน้าเว็บแล้วลองอีกครั้ง' });
-            resolve(false);
-            return;
-        }
-        currentPin = '';
-        updatePinDisplay();
-        pinResolveCallback = resolve;
-        modalEl.classList.add('active');
-        document.body.style.overflow = 'hidden';
-    });
-}
-
-window.pressNum = function(num) {
-    if (!/^\d$/.test(String(num)) || currentPin.length >= 4) return;
-    currentPin += String(num);
-    updatePinDisplay();
-};
-
-window.pressDel = function() {
-    currentPin = currentPin.slice(0, -1);
-    updatePinDisplay();
-};
-
-function updatePinDisplay() {
-    for (let i = 1; i <= 4; i++) {
-        const dot = document.getElementById(`dot${i}`);
-        if (!dot) continue;
-        const filled = i <= currentPin.length;
-        dot.textContent = filled ? '•' : '';
-        dot.classList.toggle('active', filled);
-    }
-}
-
-window.closePinModal = function(success = false) {
-    const modalEl = document.getElementById('pinModal');
-    if (modalEl) modalEl.classList.remove('active');
-    document.body.style.overflow = '';
-    currentPin = '';
-    updatePinDisplay();
-    if (pinResolveCallback) {
-        const resolve = pinResolveCallback;
-        pinResolveCallback = null;
-        resolve(Boolean(success));
-    }
-};
-
-window.confirmPinModal = async function() {
-    if (currentPin.length !== 4) {
-        await Swal.fire({ icon: 'info', title: 'กรุณากรอกรหัสให้ครบ 4 หลัก', confirmButtonText: 'รับทราบ' });
-        return;
-    }
-    if (currentPin === '1234') {
-        closePinModal(true);
-    } else {
-        currentPin = '';
-        updatePinDisplay();
-        await Swal.fire({
-            icon: 'error',
-            title: 'รหัสผ่านไม่ถูกต้อง',
-            text: 'ลองตรวจสอบรหัสอีกครั้ง',
-            confirmButtonText: 'ลองอีกครั้ง'
-        });
-    }
-};
-
-const badWordsList = ['เหี้ย', 'สัส', 'ควย', 'เย็ด', 'หี', 'แตด', 'พ่อง', 'แม่ง', 'เสือก', 'ควาย', 'fuck', 'shit', 'อีเวร'];
-
-function containsBadWords(text) {
-    const value = String(text || '').toLocaleLowerCase();
-    return badWordsList.some(word => value.includes(word));
-}
-
-function createMetaLine(iconClass, value) {
-    const line = document.createElement('div');
-    const icon = document.createElement('i');
-    icon.className = iconClass;
-    const text = document.createTextNode(` ${String(value || '-')}`);
-    line.append(icon, text);
-    return line;
-}
-
-function renderCards(dataToRender) {
-    const container = document.getElementById('cardsContainer');
-    if (!container) return;
-    container.replaceChildren();
-
-    if (!dataToRender.length) {
-        const empty = document.createElement('p');
-        empty.className = 'empty-state';
-        empty.style.cssText = 'grid-column:1/-1;text-align:center;color:var(--text-muted);padding:48px 16px;';
-        empty.textContent = 'ยังไม่มีประกาศสิ่งของในหมวดนี้';
-        container.appendChild(empty);
-        return;
-    }
-
-    dataToRender.forEach(item => {
-        const isLost = item.type === 'lost';
-        const fallbackImage = isLost
-            ? 'https://placehold.co/600x400/2a1b38/ffffff?text=Lost+Item'
-            : 'https://placehold.co/600x400/1b382c/ffffff?text=Found+Item';
-
-        const card = document.createElement('article');
-        card.className = 'card glass fade-in-up';
-
-        const imageWrap = document.createElement('div');
-        imageWrap.className = 'card-img-wrapper';
-        const badge = document.createElement('span');
-        badge.className = `card-badge ${isLost ? 'badge-lost' : 'badge-found'}`;
-        badge.textContent = isLost ? 'ของหาย' : 'เก็บได้';
-
-        const image = document.createElement('img');
-        image.alt = `รูป${String(item.name || 'สิ่งของ')}`;
-        image.loading = 'lazy';
-        image.src = item.image || fallbackImage;
-        image.addEventListener('error', () => { image.src = fallbackImage; }, { once: true });
-        imageWrap.append(badge, image);
-
-        const content = document.createElement('div');
-        content.className = 'card-content';
-
-        const title = document.createElement('h3');
-        title.className = 'card-title';
-        title.textContent = String(item.name || 'ไม่ระบุชื่อสิ่งของ');
-
-        const description = document.createElement('p');
-        description.className = 'card-desc';
-        description.textContent = String(item.details || 'ไม่มีรายละเอียดเพิ่มเติม');
-
-        let dateLabel = String(item.date || '-');
-        if (item.date) {
-            const dateObj = new Date(`${item.date}T00:00:00`);
-            if (!Number.isNaN(dateObj.getTime())) {
-                dateLabel = dateObj.toLocaleDateString('th-TH', { year: 'numeric', month: 'short', day: 'numeric' });
-            }
-        }
-
-        const meta = document.createElement('div');
-        meta.className = 'card-meta';
-        meta.append(
-            createMetaLine('fas fa-map-marker-alt', item.location),
-            createMetaLine('fas fa-calendar-alt', dateLabel)
-        );
-
-        const contact = document.createElement('div');
-        contact.className = 'card-contact';
-        const contactIcon = document.createElement('i');
-        contactIcon.className = 'fas fa-address-book';
-        contact.append(contactIcon, document.createTextNode(` ติดต่อ: ${String(item.contact || '-')}`));
-
-        const deleteButton = document.createElement('button');
-        deleteButton.type = 'button';
-        deleteButton.className = 'delete-btn';
-        deleteButton.innerHTML = '<i class="fas fa-trash-alt" aria-hidden="true"></i> ลบประกาศนี้';
-        deleteButton.addEventListener('click', () => window.deleteItem(item.id));
-
-        content.append(title, description, meta, contact, deleteButton);
-        card.append(imageWrap, content);
-        container.appendChild(card);
-    });
-}
-
-function filterData() {
-    const searchInput = document.getElementById('searchInput');
-    const searchTerm = String(searchInput?.value || '').trim().toLocaleLowerCase();
-    const filtered = itemsData.filter(item => {
-        const matchType = currentFilter === 'all' || item.type === currentFilter;
-        const searchable = [item.name, item.location, item.details]
-            .map(value => String(value || '').toLocaleLowerCase())
-            .join(' ');
-        return matchType && searchable.includes(searchTerm);
-    });
-    renderCards(filtered);
-}
-
-function updateFilterGlider() {
-    const bar = document.getElementById('filtersBar');
-    const glider = document.getElementById('filterGlider');
-    const active = bar?.querySelector('.filter-btn.active');
-    if (!bar || !glider || !active) return;
-    glider.style.width = `${active.offsetWidth}px`;
-    glider.style.transform = `translateX(${active.offsetLeft - 5}px)`;
-}
-
-function setFilter(type) {
-    currentFilter = ['all', 'lost', 'found'].includes(type) ? type : 'all';
-    document.querySelectorAll('.filter-btn').forEach(button => {
-        button.classList.toggle('active', button.dataset.filter === currentFilter);
-    });
-    updateFilterGlider();
-    filterData();
-}
-
-function initRealtimeData() {
-    db.collection('items').orderBy('createdAt', 'desc').onSnapshot(snapshot => {
-        itemsData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-        filterData();
-    }, error => {
-        console.error('Firestore read error:', error);
-        showToast('error', 'โหลดประกาศไม่สำเร็จ', 'ตรวจสอบการเชื่อมต่อหรือสิทธิ์ Firestore');
-    });
-}
-
-window.deleteItem = async function(id) {
-    const pinAccepted = await showPinModal();
-    if (!pinAccepted) return;
-
-    const confirmation = await Swal.fire({
-        icon: 'warning',
-        title: 'ยืนยันการลบประกาศ?',
-        text: 'เมื่อลบแล้วจะไม่สามารถกู้คืนจากหน้านี้ได้',
-        showCancelButton: true,
-        confirmButtonText: 'ลบประกาศ',
-        cancelButtonText: 'ยกเลิก',
-        confirmButtonColor: '#dc3545',
-        cancelButtonColor: '#475569',
-        reverseButtons: true
-    });
-    if (!confirmation.isConfirmed) return;
-
-    try {
-        await db.collection('items').doc(id).delete();
-        await Swal.fire({ icon: 'success', title: 'ลบประกาศแล้ว', timer: 1500, showConfirmButton: false });
-    } catch (error) {
-        console.error('Firestore delete error:', error);
-        await Swal.fire({ icon: 'error', title: 'ลบประกาศไม่สำเร็จ', text: 'ตรวจสอบสิทธิ์การลบใน Firebase Firestore Rules' });
-    }
-};
-
-function compressImage(file) {
-    return new Promise((resolve, reject) => {
-        if (!file || !file.type.startsWith('image/')) {
-            reject(new Error('ไฟล์ที่เลือกไม่ใช่รูปภาพ'));
-            return;
-        }
-        if (file.size > 8 * 1024 * 1024) {
-            reject(new Error('รูปภาพมีขนาดเกิน 8 MB กรุณาเลือกรูปที่เล็กกว่านี้'));
-            return;
-        }
-        const reader = new FileReader();
-        reader.onerror = () => reject(new Error('อ่านไฟล์รูปภาพไม่สำเร็จ'));
-        reader.onload = event => {
-            const img = new Image();
-            img.onerror = () => reject(new Error('เปิดรูปภาพไม่สำเร็จ'));
-            img.onload = () => {
-                try {
-                    const maxSize = 900;
-                    const ratio = Math.min(1, maxSize / Math.max(img.width, img.height));
-                    const canvas = document.createElement('canvas');
-                    canvas.width = Math.max(1, Math.round(img.width * ratio));
-                    canvas.height = Math.max(1, Math.round(img.height * ratio));
-                    const context = canvas.getContext('2d');
-                    if (!context) throw new Error('เบราว์เซอร์ไม่รองรับการแปลงรูปภาพ');
-                    context.drawImage(img, 0, 0, canvas.width, canvas.height);
-                    resolve(canvas.toDataURL('image/jpeg', .76));
-                } catch (error) {
-                    reject(error);
-                }
-            };
-            img.src = event.target.result;
-        };
-        reader.readAsDataURL(file);
-    });
-}
-
-window.processPost = async function() {
-    const typeEl = document.querySelector('input[name="itemType"]:checked');
-    const nameEl = document.getElementById('itemName');
-    const locationEl = document.getElementById('itemLocation');
-    const dateEl = document.getElementById('itemDate');
-    const detailsEl = document.getElementById('itemDetails');
-    const contactEl = document.getElementById('itemContact');
-    const fileInput = document.getElementById('itemImage');
-    const submitButton = document.getElementById('submitBtn');
-
-    if (!typeEl || !nameEl || !locationEl || !dateEl || !detailsEl || !contactEl || !submitButton) {
-        await Swal.fire({ icon: 'error', title: 'ระบบโหลดไม่ครบ', text: 'กรุณารีเฟรชหน้าเว็บแล้วลองอีกครั้ง' });
-        return;
-    }
-
-    const type = typeEl.value;
-    const name = nameEl.value.trim();
-    const location = locationEl.value.trim();
-    const date = dateEl.value;
-    const details = detailsEl.value.trim();
-    const contact = contactEl.value.trim();
-
-    if (!name || !location || !date || !contact) {
-        await Swal.fire({ icon: 'warning', title: 'กรอกข้อมูลไม่ครบ', text: 'กรุณากรอกชื่อสิ่งของ สถานที่ วันที่ และช่องทางติดต่อ' });
-        return;
-    }
-    if (containsBadWords(name) || containsBadWords(details)) {
-        await Swal.fire({ icon: 'error', title: 'พบข้อความไม่เหมาะสม', text: 'กรุณาแก้ไขข้อความก่อนลงประกาศ' });
-        return;
-    }
-
-    const pinAccepted = await showPinModal();
-    if (!pinAccepted) return;
-
-    submitButton.disabled = true;
-    submitButton.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> กำลังส่งข้อมูล...';
-    Swal.fire({
-        title: 'กำลังลงประกาศ',
-        text: 'กำลังบันทึกข้อมูล กรุณาอย่าปิดหน้านี้',
-        allowOutsideClick: false,
-        allowEscapeKey: false,
-        showConfirmButton: false,
-        didOpen: () => Swal.showLoading()
-    });
-
-    try {
-        let imageData = null;
-        const selectedFile = fileInput?.files?.[0];
-        if (selectedFile) imageData = await compressImage(selectedFile);
-
-        await db.collection('items').add({
-            type,
-            name,
-            location,
-            date,
-            details,
-            contact,
-            image: imageData,
-            createdAt: firebase.firestore.FieldValue.serverTimestamp()
-        });
-
-        nameEl.value = '';
-        locationEl.value = '';
-        detailsEl.value = '';
-        contactEl.value = '';
-        if (fileInput) fileInput.value = '';
-        dateEl.valueAsDate = new Date();
-        document.querySelector('input[name="itemType"][value="lost"]').checked = true;
-
-        await Swal.fire({ icon: 'success', title: 'ลงประกาศสำเร็จ!', text: 'ประกาศของคุณถูกเพิ่มในรายการแล้ว', confirmButtonText: 'ดูประกาศ' });
-        window.location.hash = '#items-section';
-    } catch (error) {
-        console.error('Firestore create error:', error);
-        await Swal.fire({
-            icon: 'error',
-            title: 'ลงประกาศไม่สำเร็จ',
-            text: error.message || 'เกิดข้อผิดพลาดในการบันทึก กรุณาลองอีกครั้ง'
-        });
-    } finally {
-        Swal.close();
-        submitButton.disabled = false;
-        submitButton.innerHTML = '<i class="fas fa-paper-plane" aria-hidden="true"></i> ลงประกาศทันที';
-    }
-};
-
-window.setGlobalFilter = function(type) {
-    setFilter(type);
-    document.getElementById('navLinks')?.classList.remove('active');
-};
-
-window.setFormType = function(type) {
-    const radio = document.querySelector(`input[name="itemType"][value="${type}"]`);
-    if (radio) radio.checked = true;
-    document.getElementById('navLinks')?.classList.remove('active');
-};
-
-function initClickSound() {
-    document.addEventListener('click', () => {
-        try {
-            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-            if (!AudioContextClass) return;
-            if (!audioContext) audioContext = new AudioContextClass();
-            if (audioContext.state === 'suspended') audioContext.resume();
-
-            const now = audioContext.currentTime;
-            const oscillator = audioContext.createOscillator();
-            const gain = audioContext.createGain();
-            oscillator.type = 'sine';
-            oscillator.frequency.setValueAtTime(720, now);
-            oscillator.frequency.exponentialRampToValueAtTime(470, now + .075);
-            gain.gain.setValueAtTime(.0001, now);
-            gain.gain.exponentialRampToValueAtTime(.14, now + .008);
-            gain.gain.exponentialRampToValueAtTime(.0001, now + .095);
-            oscillator.connect(gain);
-            gain.connect(audioContext.destination);
-            oscillator.start(now);
-            oscillator.stop(now + .1);
-        } catch (error) {
-            console.debug('Click sound unavailable:', error);
-        }
-    }, true);
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-    initRealtimeData();
-
-    const dateInput = document.getElementById('itemDate');
-    if (dateInput) dateInput.valueAsDate = new Date();
-
-    document.getElementById('searchInput')?.addEventListener('input', filterData);
-    document.querySelectorAll('.filter-btn').forEach(button => {
-        button.addEventListener('click', () => setFilter(button.dataset.filter));
-    });
-
-    const hamburger = document.getElementById('hamburger');
-    hamburger?.addEventListener('click', () => {
-        document.getElementById('navLinks')?.classList.toggle('active');
-    });
-
-    document.querySelectorAll('.nav-links a').forEach(link => {
-        link.addEventListener('click', () => document.getElementById('navLinks')?.classList.remove('active'));
-    });
-
-    document.getElementById('pinModal')?.addEventListener('click', event => {
-        if (event.target.id === 'pinModal') window.closePinModal(false);
-    });
-
-    updateFilterGlider();
     initClickSound();
 });
 
