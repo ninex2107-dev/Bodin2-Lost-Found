@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "BODIN 2 Lost & Found",
+  "short_name": "Lost & Found",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#071426",
+  "theme_color": "#071426",
+  "icons": [
+    {
+      "src": "app-icon-dark.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
